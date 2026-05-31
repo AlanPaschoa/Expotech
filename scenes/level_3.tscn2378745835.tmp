@@ -1,0 +1,366 @@
+[gd_scene format=3 uid="uid://bfopqe6t57a4v"]
+
+[ext_resource type="Texture2D" uid="uid://bjsoq4162rpmy" path="res://sprites/Background/Road.png" id="1_3bmlt"]
+[ext_resource type="Script" uid="uid://bgjxsn6jatuit" path="res://scripts/level_3.gd" id="1_uwxec"]
+[ext_resource type="Texture2D" uid="uid://vqo5qmwcntsi" path="res://sprites/Main Characters/2D TOP DOWN PIXEL CARS/Compact/compact_blue.png" id="2_jm1iu"]
+[ext_resource type="Script" uid="uid://ehkr4o4vtt20" path="res://scripts/player_car.gd" id="3_ha73p"]
+[ext_resource type="Script" uid="uid://knnmn63oaki4" path="res://scripts/pause.gd" id="4_ah8om"]
+[ext_resource type="FontFile" uid="uid://d0joq6v8gvy31" path="res://fonts/Pixeled.ttf" id="5_p6vls"]
+[ext_resource type="PackedScene" uid="uid://dc46foauh2dym" path="res://prefabs/gun.tscn" id="7_ax3dk"]
+[ext_resource type="Texture2D" uid="uid://bmydjev5bvkdm" path="res://sprites/Items/Hearts/heart_spritesheet_16x16.png" id="7_wae8j"]
+[ext_resource type="PackedScene" uid="uid://clvnokhh8rtx5" path="res://prefabs/enemy_car_1.tscn" id="8_wae8j"]
+[ext_resource type="Script" uid="uid://dshilq4mtxp7u" path="res://scripts/button.gd" id="9_56dhn"]
+[ext_resource type="PackedScene" uid="uid://cxswxssejdy8x" path="res://prefabs/enemy_car_2.tscn" id="9_ha73p"]
+[ext_resource type="Script" uid="uid://c7xhmjvan21rq" path="res://scripts/fade.gd" id="10_vcx5n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ah8om"]
+size = Vector2(52, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbc48"]
+atlas = ExtResource("2_jm1iu")
+region = Rect2(0, 0, 26, 58)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eqxsl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbc48")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hhfj6"]
+size = Vector2(52, 116)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_56dhn"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 1.22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ax3dk"]
+bg_color = Color(0.6789437, 0.67894375, 0.67894346, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 1.22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2dsb"]
+bg_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 1.22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3r0x"]
+bg_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 1.22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5xqnf"]
+bg_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 1.22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdkps"]
+atlas = ExtResource("7_wae8j")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgw8e"]
+atlas = ExtResource("7_wae8j")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvb5a"]
+atlas = ExtResource("7_wae8j")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n50md"]
+atlas = ExtResource("7_wae8j")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mteb0"]
+atlas = ExtResource("7_wae8j")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dh7s"]
+atlas = ExtResource("7_wae8j")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymcg8"]
+atlas = ExtResource("7_wae8j")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ha73p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdkps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgw8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvb5a")
+}],
+"loop": false,
+"name": &"Hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n50md")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mteb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dh7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymcg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n50md")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h23n6"]
+size = Vector2(158, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcx5n"]
+size = Vector2(152, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha73p"]
+size = Vector2(963.47, 29)
+
+[node name="Level 3" type="Node2D" unique_id=810732186]
+script = ExtResource("1_uwxec")
+enemies = Array[PackedScene]([ExtResource("8_wae8j"), ExtResource("9_ha73p")])
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2140489462]
+z_index = -1
+texture_filter = 1
+repeat_size = Vector2(0, 745.545)
+autoscroll = Vector2(0, 500)
+
+[node name="Background" type="Sprite2D" parent="Parallax2D" unique_id=1649743455]
+position = Vector2(481.74, 372.775)
+scale = Vector2(1.147, 1.147)
+texture = ExtResource("1_3bmlt")
+
+[node name="EnemySpawn" type="Timer" parent="." unique_id=2131504020]
+wait_time = 0.9
+autostart = true
+
+[node name="PlayerCar" type="CharacterBody2D" parent="." unique_id=1048568821 node_paths=PackedStringArray("hearts") groups=["Player"]]
+position = Vector2(242, 462)
+motion_mode = 1
+script = ExtResource("3_ha73p")
+fire_rate = 0.15
+hearts = [NodePath("../HUD/Heart/Hearts/Heart1"), NodePath("../HUD/Heart/Hearts/Heart2"), NodePath("../HUD/Heart/Hearts/Heart3")]
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCar" unique_id=1367272531]
+shape = SubResource("RectangleShape2D_ah8om")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayerCar" unique_id=1482640354]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_eqxsl")
+
+[node name="Area2D" type="Area2D" parent="PlayerCar" unique_id=415235744]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCar/Area2D" unique_id=1474861934]
+shape = SubResource("RectangleShape2D_hhfj6")
+debug_color = Color(0.9574892, 1.347661e-06, 0.5349101, 0.41960785)
+
+[node name="Pointer" type="Marker2D" parent="PlayerCar" unique_id=1076247973]
+position = Vector2(0, -58)
+
+[node name="Gun" parent="PlayerCar" unique_id=1792725685 instance=ExtResource("7_ax3dk")]
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=710840157]
+position = Vector2(242, 462)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1021702320]
+
+[node name="Pause" type="Node" parent="HUD" unique_id=1836132182]
+script = ExtResource("4_ah8om")
+
+[node name="PausePanel" type="Panel" parent="HUD/Pause" unique_id=1795335871]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="HUD/Pause/PausePanel" unique_id=1632338962]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -233.5
+offset_top = 24.0
+offset_right = 233.5
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/shadow_offset_y = 10
+theme_override_fonts/font = ExtResource("5_p6vls")
+theme_override_font_sizes/font_size = 41
+text = "JOGO PAUSADO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainButtons" type="VBoxContainer" parent="HUD/Pause/PausePanel" unique_id=1249765406]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -155.82813
+offset_top = -101.1875
+offset_right = 155.82813
+offset_bottom = 101.1875
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Resume" type="Button" parent="HUD/Pause/PausePanel/MainButtons" unique_id=318501407]
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_56dhn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ax3dk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q2dsb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p3r0x")
+text = "RESUME GAME"
+script = ExtResource("9_56dhn")
+
+[node name="Menu" type="Button" parent="HUD/Pause/PausePanel/MainButtons" unique_id=613444129]
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_56dhn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ax3dk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q2dsb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5xqnf")
+text = "RETURN TO MENU"
+script = ExtResource("9_56dhn")
+
+[node name="Heart" type="Node2D" parent="HUD" unique_id=1344102465]
+
+[node name="Hearts" type="Panel" parent="HUD/Heart" unique_id=663449168]
+offset_left = 4.0
+offset_top = 19.0
+offset_right = 154.0
+offset_bottom = 74.0
+
+[node name="Heart1" type="AnimatedSprite2D" parent="HUD/Heart/Hearts" unique_id=1453333293]
+position = Vector2(29, 27.5)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_ha73p")
+animation = &"Hit"
+autoplay = "Idle"
+
+[node name="Heart2" type="AnimatedSprite2D" parent="HUD/Heart/Hearts" unique_id=230662763]
+position = Vector2(75, 27.5)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_ha73p")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="Heart3" type="AnimatedSprite2D" parent="HUD/Heart/Hearts" unique_id=584384274]
+position = Vector2(121, 27.5)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_ha73p")
+animation = &"Hit"
+autoplay = "Idle"
+
+[node name="Walls" type="Node2D" parent="." unique_id=1935634247]
+
+[node name="Wall" type="StaticBody2D" parent="Walls" unique_id=1186145643]
+position = Vector2(79, 270)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall" unique_id=651308553]
+shape = SubResource("RectangleShape2D_h23n6")
+
+[node name="Wall2" type="StaticBody2D" parent="Walls" unique_id=990117219]
+position = Vector2(887, 270)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2" unique_id=2049508237]
+shape = SubResource("RectangleShape2D_vcx5n")
+
+[node name="Wall3" type="StaticBody2D" parent="Walls" unique_id=726177451]
+position = Vector2(480, -14.5)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall3" unique_id=1019000788]
+shape = SubResource("RectangleShape2D_ha73p")
+
+[node name="Wall4" type="StaticBody2D" parent="Walls" unique_id=563445219]
+position = Vector2(480, 554.5)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall4" unique_id=2069367154]
+shape = SubResource("RectangleShape2D_ha73p")
+
+[node name="Lasers" type="Node2D" parent="." unique_id=857787289]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1057623953]
+
+[node name="LevelEnd" type="Timer" parent="." unique_id=1836958783]
+wait_time = 10.0
+one_shot = true
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=1482109250]
+visible = false
+script = ExtResource("10_vcx5n")
+
+[node name="ColorRect" type="ColorRect" parent="Fade" unique_id=809989335]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="EnemySpawn" to="." method="_on_enemy_spawn_timeout"]
+[connection signal="pressed" from="HUD/Pause/PausePanel/MainButtons/Resume" to="HUD/Pause" method="_on_resume_pressed"]
+[connection signal="pressed" from="HUD/Pause/PausePanel/MainButtons/Menu" to="HUD/Pause" method="_on_menu_pressed"]
+[connection signal="timeout" from="LevelEnd" to="." method="_on_level_end_timeout"]

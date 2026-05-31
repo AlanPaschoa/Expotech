@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dt4q6wgggtlun"]
+
+[ext_resource type="Script" uid="uid://b6gmfb2fl5bg6" path="res://scripts/splash.gd" id="1_n2l71"]
+[ext_resource type="Shader" uid="uid://bi18y4r3tk6ig" path="res://shaders/inicio_tv_tubo.gdshader" id="2_8hs6f"]
+[ext_resource type="FontFile" uid="uid://cotpngusognfp" path="res://sprites/Menu/Font/ARCADEPI.TTF" id="3_v5ce7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_id162"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3o5g6"]
+shader = ExtResource("2_8hs6f")
+shader_parameter/intensidade_linhas = 0.01
+shader_parameter/densidade_linhas = 600.0
+shader_parameter/intensidade_chiado = 0.02
+shader_parameter/tamanho_granulado = 150.0
+
+[sub_resource type="Animation" id="Animation_tbd5x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h153m"]
+resource_name = "Splash"
+length = 6.4333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.6333333, 2.4333334, 4, 5.5666666, 6.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.9490196), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qmb36"]
+_data = {
+&"RESET": SubResource("Animation_tbd5x"),
+&"Splash": SubResource("Animation_h153m")
+}
+
+[node name="Level 13" type="Node2D" unique_id=545936887]
+script = ExtResource("1_n2l71")
+
+[node name="Panel" type="Panel" parent="." unique_id=122627422]
+offset_right = 963.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_id162")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=670206198]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1000091262]
+material = SubResource("ShaderMaterial_3o5g6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=949706109]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -227.0
+offset_top = -16.0
+offset_right = 224.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92156863)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_v5ce7")
+theme_override_font_sizes/font_size = 32
+text = "OBRIGADO POR JOGAR"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1759338810]
+libraries/ = SubResource("AnimationLibrary_qmb36")
+autoplay = &"Splash"

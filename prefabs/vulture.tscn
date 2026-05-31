@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cadr1g4h7do5r"]
+
+[ext_resource type="Script" uid="uid://x4pm7iq4lpgn" path="res://scripts/vulture.gd" id="1_klai1"]
+[ext_resource type="Texture2D" uid="uid://cuc4osp3ossu2" path="res://sprites/Enemies/Vulture/Fly.png" id="2_kgfxd"]
+[ext_resource type="Texture2D" uid="uid://cbeswgf3bwve2" path="res://sprites/Enemies/Ghost/Die.png" id="2_rgya7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_so66j"]
+size = Vector2(23.076937, 26.035528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34ffl"]
+atlas = ExtResource("2_rgya7")
+region = Rect2(64, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo0lr"]
+atlas = ExtResource("2_rgya7")
+region = Rect2(128, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxe5v"]
+atlas = ExtResource("2_rgya7")
+region = Rect2(192, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcvga"]
+atlas = ExtResource("2_rgya7")
+region = Rect2(256, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imjex"]
+atlas = ExtResource("2_rgya7")
+region = Rect2(320, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yylbf"]
+atlas = ExtResource("2_rgya7")
+region = Rect2(384, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho0nc"]
+atlas = ExtResource("2_kgfxd")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jblwk"]
+atlas = ExtResource("2_kgfxd")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lelv0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34ffl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo0lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxe5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcvga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imjex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yylbf")
+}],
+"loop": true,
+"name": &"Death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho0nc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jblwk")
+}],
+"loop": true,
+"name": &"Move",
+"speed": 7.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_dx64l"]
+offsets = PackedFloat32Array(0, 0.43975905, 0.5903614)
+colors = PackedColorArray(1, 1, 1, 1, 0.15487596, 0.154876, 0.1548759, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r7cvq"]
+gradient = SubResource("Gradient_dx64l")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Vulture" type="Area2D" unique_id=764468303 groups=["Enemy"]]
+scale = Vector2(0.99, 0.99)
+script = ExtResource("1_klai1")
+min_x = 722.0
+max_x = 886.0
+speed = 200
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=768218609]
+position = Vector2(0.2958374, 2.3668213)
+shape = SubResource("RectangleShape2D_so66j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=195130461]
+modulate = Color(0, 0, 0, 1)
+sprite_frames = SubResource("SpriteFrames_lelv0")
+animation = &"Move"
+autoplay = "Move"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1527339081]
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_r7cvq")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

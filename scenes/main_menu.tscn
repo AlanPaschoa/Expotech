@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://b5053rrdmiqk7"]
+
+[ext_resource type="Script" uid="uid://dxhr2hqwm1il7" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="FontFile" uid="uid://cotpngusognfp" path="res://sprites/Menu/Font/ARCADEPI.TTF" id="1_l6cm7"]
+[ext_resource type="Shader" uid="uid://bi18y4r3tk6ig" path="res://shaders/inicio_tv_tubo.gdshader" id="2_ekxnf"]
+[ext_resource type="Script" uid="uid://ceap8vr8ubjke" path="res://scripts/fade_in.gd" id="4_wu84c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6cm7"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bqqt6"]
+shader = ExtResource("2_ekxnf")
+shader_parameter/intensidade_linhas = 0.01
+shader_parameter/densidade_linhas = 600.0
+shader_parameter/intensidade_chiado = 0.02
+shader_parameter/tamanho_granulado = 150.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vue75"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dd4i"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+border_color = Color(0.7254902, 0.7254902, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.07058824, 0.06666667, 0.078431375, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.07058824, 0.06666667, 0.078431375, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk1qb"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+border_color = Color(0.7254902, 0.7254902, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.07058824, 0.06666667, 0.078431375, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa1go"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.07058824, 0.06666667, 0.078431375, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lgwnu"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+border_color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="Main Menu" type="Control" unique_id=1927579270]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bqqt6")
+
+[node name="Background" type="Panel" parent="." unique_id=392058488]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l6cm7")
+
+[node name="Sizzle" type="ColorRect" parent="Background" unique_id=782542122]
+material = SubResource("ShaderMaterial_bqqt6")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=2090089416]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.5
+offset_top = -65.0625
+offset_right = 106.5
+offset_bottom = 65.0625
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Start" type="Button" parent="Buttons" unique_id=1346161867]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.42670184, 0.45540625, 0.43899503, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_vue75")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5dd4i")
+text = "INICIAR"
+
+[node name="MainMenu" type="Button" parent="Buttons" unique_id=1656549893]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.42745098, 0.45490196, 0.4392157, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_vue75")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wu84c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jk1qb")
+text = "MENU PRINCIPAL"
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=784941720]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.42745098, 0.45490196, 0.4392157, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_vue75")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oa1go")
+theme_override_styles/focus = SubResource("StyleBoxFlat_lgwnu")
+text = "SAIR
+"
+
+[node name="FadeIn" type="CanvasLayer" parent="." unique_id=149824285]
+visible = false
+script = ExtResource("4_wu84c")
+
+[node name="ColorRect" type="ColorRect" parent="FadeIn" unique_id=1711072786]
+offset_left = -60.0
+offset_top = -55.0
+offset_right = 1032.0
+offset_bottom = 586.0
+color = Color(0.07016479, 0.07016479, 0.07016479, 0)
+
+[connection signal="pressed" from="Buttons/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Buttons/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Buttons/Quit" to="." method="_on_quit_pressed"]

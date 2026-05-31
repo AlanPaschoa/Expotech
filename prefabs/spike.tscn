@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dlo5ptyknhafy"]
+
+[ext_resource type="Script" uid="uid://cxn5axx0e54gj" path="res://scripts/spikes.gd" id="1_ba3ke"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3k5j"]
+resource_local_to_scene = true
+size = Vector2(112, 12)
+
+[sub_resource type="Gradient" id="Gradient_of0ja"]
+offsets = PackedFloat32Array(0, 0.43975905, 0.5903614)
+colors = PackedColorArray(1, 1, 1, 1, 0.15487596, 0.154876, 0.1548759, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r3xco"]
+gradient = SubResource("Gradient_of0ja")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_r3xco"]
+resource_local_to_scene = true
+polygon = PackedVector2Array(-56, 6, 56, 6, 55, 5, -55, 5)
+
+[node name="Spike" type="Area2D" unique_id=1349610561]
+script = ExtResource("1_ba3ke")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1157492307]
+shape = SubResource("RectangleShape2D_l3k5j")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1983377771]
+energy = 4.11
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_r3xco")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=97812833]
+occluder = SubResource("OccluderPolygon2D_r3xco")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cnofpx31ldlkr"]
+
+[ext_resource type="Texture2D" uid="uid://dijoiu3we8jq4" path="res://sprites/Other/Guns.png" id="1_cuogc"]
+[ext_resource type="Script" uid="uid://c5wtpr4g2ot0n" path="res://scripts/player_gun.gd" id="2_cuogc"]
+
+[node name="PlayerGun" type="Sprite2D" unique_id=1344895076]
+visible = false
+position = Vector2(4, 4.885)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_cuogc")
+region_enabled = true
+region_rect = Rect2(100, 17, 15, 10)
+script = ExtResource("2_cuogc")
+metadata/_edit_group_ = true
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1431867291]
+position = Vector2(8, -3.55)

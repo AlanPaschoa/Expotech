@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://chvrvu3rldfuc"]
+
+[ext_resource type="Script" uid="uid://b6celuf53nl41" path="res://scripts/fire_ball.gd" id="1_y0tti"]
+[ext_resource type="Texture2D" uid="uid://ca3tldou3acb6" path="res://sprites/Other/Fire_Balls.png" id="2_becwf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y0tti"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwj33"]
+atlas = ExtResource("2_becwf")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rutt8"]
+atlas = ExtResource("2_becwf")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26byr"]
+atlas = ExtResource("2_becwf")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1s4e"]
+atlas = ExtResource("2_becwf")
+region = Rect2(448, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ji34"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwj33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rutt8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26byr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1s4e")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4krjx"]
+radius = 7.0
+
+[sub_resource type="Gradient" id="Gradient_dx64l"]
+offsets = PackedFloat32Array(0, 0.43975905, 0.5903614)
+colors = PackedColorArray(1, 1, 1, 1, 0.15487596, 0.154876, 0.1548759, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y0tti"]
+gradient = SubResource("Gradient_dx64l")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Fire Ball" type="CharacterBody2D" unique_id=1799635532]
+z_index = 2
+script = ExtResource("1_y0tti")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=266588230]
+modulate = Color(0, 0, 0, 1)
+material = SubResource("ShaderMaterial_y0tti")
+sprite_frames = SubResource("SpriteFrames_1ji34")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.8029033
+flip_h = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1434178075]
+position = Vector2(-23, -15)
+rect = Rect2(-7, 9, 14, 8)
+enable_mode = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=260556615]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1921703830]
+shape = SubResource("CircleShape2D_4krjx")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1821593116]
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_y0tti")
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

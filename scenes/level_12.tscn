@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://dkfimrt6vs4r6"]
+
+[ext_resource type="Shader" uid="uid://bi18y4r3tk6ig" path="res://shaders/inicio_tv_tubo.gdshader" id="1_8adbw"]
+[ext_resource type="Script" uid="uid://cetlelhj7d4yr" path="res://scripts/level_12.gd" id="1_8we1o"]
+[ext_resource type="FontFile" uid="uid://cotpngusognfp" path="res://sprites/Menu/Font/ARCADEPI.TTF" id="2_8we1o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_62a4e"]
+shader = ExtResource("1_8adbw")
+shader_parameter/intensidade_linhas = 0.01
+shader_parameter/densidade_linhas = 600.0
+shader_parameter/intensidade_chiado = 0.02
+shader_parameter/tamanho_granulado = 150.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0k82"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.83137256, 0.83137256, 0.83137256, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q15r3"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.83033526, 0.83033514, 0.83033514, 1)
+
+[sub_resource type="Animation" id="Animation_f60r7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Next:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tnegg"]
+resource_name = "next_dialogue"
+length = 1.7333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Next:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3333333, 1.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.88235295, 0.88235295, 0.88235295, 1), Color(1, 1, 1, 0.5254902)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvou7"]
+_data = {
+&"RESET": SubResource("Animation_f60r7"),
+&"next_dialogue": SubResource("Animation_tnegg")
+}
+
+[node name="Level 12" type="Node2D" unique_id=1249225700]
+script = ExtResource("1_8we1o")
+
+[node name="DialogueBackground" type="ColorRect" parent="." unique_id=1092151180]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 961.0
+offset_bottom = 545.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Sizzle" type="ColorRect" parent="DialogueBackground" unique_id=1398726120]
+material = SubResource("ShaderMaterial_62a4e")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=986734724]
+
+[node name="Next" type="Label" parent="CanvasLayer" unique_id=110639192]
+offset_left = 867.0
+offset_top = 475.0
+offset_right = 899.0
+offset_bottom = 502.0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_fonts/font = ExtResource("2_8we1o")
+text = "V"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1063266228]
+offset_left = 77.0
+offset_top = 387.0
+offset_right = 891.0
+offset_bottom = 480.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j0k82")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=1784976482]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer" unique_id=610545278]
+layout_mode = 2
+
+[node name="TextLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=627603991]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8we1o")
+autowrap_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer" unique_id=1991399890]
+offset_left = 101.0
+offset_top = 367.0
+offset_right = 198.0
+offset_bottom = 404.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q15r3")
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/PanelContainer2" unique_id=2137585946]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer2/MarginContainer2" unique_id=1020968862]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CanvasLayer/PanelContainer2/MarginContainer2/VBoxContainer" unique_id=1871931483]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8we1o")
+theme_override_font_sizes/font_size = 16
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=199712019]
+libraries/ = SubResource("AnimationLibrary_kvou7")
+autoplay = &"next_dialogue"

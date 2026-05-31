@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://dwv2glojqiqxg"]
+
+[ext_resource type="Script" uid="uid://doe5yg4vh7aj2" path="res://scripts/tombstone.gd" id="1_8okvu"]
+[ext_resource type="Shader" uid="uid://ckgs0a1ojetix" path="res://shaders/water.gdshader" id="2_jergg"]
+[ext_resource type="Texture2D" uid="uid://bg80eb6ycqtdy" path="res://sprites/Main Characters/Platformer Players/Dead_Player.png" id="3_r6x2j"]
+[ext_resource type="FontFile" uid="uid://cotpngusognfp" path="res://sprites/Menu/Font/ARCADEPI.TTF" id="4_5875q"]
+[ext_resource type="Shader" uid="uid://dctg6dnc4m7no" path="res://shaders/MAIN.gdshader" id="5_o3wjo"]
+[ext_resource type="Texture2D" uid="uid://cg52b68u5ndnd" path="res://sprites/Menu/Controller Buttons/icons_ps4_animated_buttons1.png" id="6_m41g3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2kox"]
+size = Vector2(38, 38)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5scd"]
+shader = ExtResource("2_jergg")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5875q"]
+atlas = ExtResource("3_r6x2j")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3wjo"]
+atlas = ExtResource("3_r6x2j")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m41g3"]
+atlas = ExtResource("3_r6x2j")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pxu8"]
+atlas = ExtResource("3_r6x2j")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8okvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5875q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3wjo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m41g3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pxu8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8pxu8"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 5
+border_color = Color(0.9098039, 0.9098039, 0.9098039, 0)
+anti_aliasing = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p5gkh"]
+shader = ExtResource("5_o3wjo")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvbsl"]
+atlas = ExtResource("6_m41g3")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxo2v"]
+atlas = ExtResource("6_m41g3")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05m8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvbsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxo2v")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_kq2c3"]
+offsets = PackedFloat32Array(0, 0.090361446, 0.43975905, 0.5903614)
+colors = PackedColorArray(1, 1, 1, 1, 0.8031903, 0.8031903, 0.8031903, 1, 0.15487596, 0.154876, 0.1548759, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1unwb"]
+gradient = SubResource("Gradient_kq2c3")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_5875q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/Arrow:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(65.74889, 76.92309)]
+}
+
+[sub_resource type="Animation" id="Animation_o3wjo"]
+resource_name = "Revive"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/Arrow:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(65.74889, 76.92309), Vector2(65.7489, 58.461456), Vector2(65.749, 76.923)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m41g3"]
+_data = {
+&"RESET": SubResource("Animation_5875q"),
+&"Revive": SubResource("Animation_o3wjo")
+}
+
+[node name="Tombstone" type="Area2D" unique_id=1263401454]
+script = ExtResource("1_8okvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648622469]
+visible = false
+shape = SubResource("RectangleShape2D_t2kox")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2136396327]
+material = SubResource("ShaderMaterial_q5scd")
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_8okvu")
+autoplay = "default"
+frame_progress = 0.79641956
+
+[node name="Panel" type="Panel" parent="." unique_id=1579025097]
+visible = false
+offset_left = -5.0
+offset_top = -30.0
+offset_right = 65.0
+offset_bottom = 40.0
+scale = Vector2(0.14, 0.14)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8pxu8")
+
+[node name="Arrow" type="Label" parent="Panel" unique_id=1085717305]
+layout_mode = 0
+offset_left = 65.74889
+offset_top = 76.92309
+offset_right = 131.43747
+offset_bottom = 138.314
+rotation = 1.5707964
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_5875q")
+theme_override_font_sizes/font_size = 40
+text = ">"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Panel" unique_id=39261807]
+material = SubResource("ShaderMaterial_p5gkh")
+position = Vector2(39.449093, 35.06609)
+scale = Vector2(4.3754196, 4.3754196)
+sprite_frames = SubResource("SpriteFrames_05m8s")
+autoplay = "default"
+frame_progress = 0.91573536
+
+[node name="PointLight2D" type="PointLight2D" parent="Panel" unique_id=559663387]
+position = Vector2(39.449207, 30.682846)
+energy = 0.1
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_1unwb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1038819730]
+libraries/ = SubResource("AnimationLibrary_m41g3")
+autoplay = &"Revive"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

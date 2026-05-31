@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dv7kdvi4n02sq"]
+
+[ext_resource type="Script" uid="uid://b6gmfb2fl5bg6" path="res://scripts/splash.gd" id="1_4rrho"]
+[ext_resource type="Shader" uid="uid://bi18y4r3tk6ig" path="res://shaders/inicio_tv_tubo.gdshader" id="2_5svwm"]
+[ext_resource type="FontFile" uid="uid://cotpngusognfp" path="res://sprites/Menu/Font/ARCADEPI.TTF" id="3_31efs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xoh7v"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wyt6d"]
+shader = ExtResource("2_5svwm")
+shader_parameter/intensidade_linhas = 0.01
+shader_parameter/densidade_linhas = 600.0
+shader_parameter/intensidade_chiado = 0.02
+shader_parameter/tamanho_granulado = 150.0
+
+[sub_resource type="Animation" id="Animation_tbd5x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h153m"]
+resource_name = "Splash"
+length = 6.4333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.6333333, 2.4333334, 4, 5.5666666, 6.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.9490196), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bxq7p"]
+_data = {
+&"RESET": SubResource("Animation_tbd5x"),
+&"Splash": SubResource("Animation_h153m")
+}
+
+[node name="Splash" type="Node2D" unique_id=384296276]
+script = ExtResource("1_4rrho")
+
+[node name="Background" type="Panel" parent="." unique_id=1336847665]
+offset_right = 963.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xoh7v")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=768039623]
+
+[node name="Sizzle" type="ColorRect" parent="CanvasLayer" unique_id=2143418872]
+material = SubResource("ShaderMaterial_wyt6d")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=987500034]
+modulate = Color(1, 1, 1, 0)
+offset_left = 368.0
+offset_top = 254.0
+offset_right = 592.0
+offset_bottom = 287.0
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92156863)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_31efs")
+theme_override_font_sizes/font_size = 32
+text = "EXPO TECH"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=233945304]
+libraries/ = SubResource("AnimationLibrary_bxq7p")
+autoplay = &"Splash"

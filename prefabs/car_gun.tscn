@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dc46foauh2dym"]
+
+[ext_resource type="Script" uid="uid://cqjax5t80n7lu" path="res://scripts/car_gun.gd" id="1_5mcpd"]
+[ext_resource type="Texture2D" uid="uid://bdii5gqfyccun" path="res://sprites/Other/Minigun.png" id="1_t2l4s"]
+
+[node name="CarGun" type="Sprite2D" unique_id=1792725685]
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("1_t2l4s")
+offset = Vector2(34.59, 0)
+script = ExtResource("1_5mcpd")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1194176837]
+position = Vector2(131, 2)

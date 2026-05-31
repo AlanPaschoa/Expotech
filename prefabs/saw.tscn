@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bixrc6ao3gg5b"]
+
+[ext_resource type="Script" uid="uid://8olsqmgfb4rx" path="res://scripts/saw.gd" id="1_quier"]
+[ext_resource type="Texture2D" uid="uid://bht6fpd1gnowk" path="res://sprites/Enemies/Ghost/Scare.png" id="2_quier"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pa8r4"]
+radius = 24.020824
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2r0n"]
+atlas = ExtResource("2_quier")
+region = Rect2(128, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1icvk"]
+atlas = ExtResource("2_quier")
+region = Rect2(192, 0, 64, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y0ove"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2r0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1icvk")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_dx64l"]
+offsets = PackedFloat32Array(0, 0.43975905, 0.5903614)
+colors = PackedColorArray(1, 1, 1, 1, 0.15487596, 0.154876, 0.1548759, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5ashr"]
+gradient = SubResource("Gradient_dx64l")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Saw" type="Area2D" unique_id=2013698887]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_quier")
+move_dir = 2
+distance = 370.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1497409524]
+position = Vector2(-2, -6)
+shape = SubResource("CircleShape2D_pa8r4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=813258145]
+modulate = Color(0, 0, 0, 1)
+sprite_frames = SubResource("SpriteFrames_y0ove")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.6434665
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1616154310]
+position = Vector2(-2, -4)
+energy = 3.67
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_5ashr")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://dccwtmj80ebxi"]
+
+[ext_resource type="Script" uid="uid://7cmlsgbjteev" path="res://scripts/start.gd" id="1_htw3k"]
+[ext_resource type="Shader" uid="uid://c8rrewyjll0qn" path="res://shaders/ink_appearance.gdshader" id="1_q0xg8"]
+[ext_resource type="Texture2D" uid="uid://ewxq05pbbary" path="res://sprites/Background/Start_Icon.png" id="2_q0xg8"]
+[ext_resource type="FontFile" uid="uid://cotpngusognfp" path="res://sprites/Menu/Font/ARCADEPI.TTF" id="3_yogrx"]
+[ext_resource type="Shader" uid="uid://bi18y4r3tk6ig" path="res://shaders/inicio_tv_tubo.gdshader" id="5_7e6sy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0xg8"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_htw3k"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7e6sy"]
+noise = SubResource("FastNoiseLite_htw3k")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x8a4r"]
+shader = ExtResource("1_q0xg8")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_7e6sy")
+shader_parameter/progress = 0.0
+
+[sub_resource type="Animation" id="Animation_htw3k"]
+resource_name = "Blink"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666668, 0.5, 0.93333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.7411765), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_q0xg8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xagyt"]
+resource_name = "Show"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.0333333, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hpmgr"]
+_data = {
+&"Blink": SubResource("Animation_htw3k"),
+&"RESET": SubResource("Animation_q0xg8"),
+&"Show": SubResource("Animation_xagyt")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xagyt"]
+shader = ExtResource("5_7e6sy")
+shader_parameter/intensidade_linhas = 0.01
+shader_parameter/densidade_linhas = 600.0
+shader_parameter/intensidade_chiado = 0.02
+shader_parameter/tamanho_granulado = 150.0
+
+[node name="Start" type="Node2D" unique_id=1071932140]
+script = ExtResource("1_htw3k")
+
+[node name="Background" type="Panel" parent="." unique_id=1568488152]
+offset_right = 963.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0xg8")
+
+[node name="LogoINK" type="Sprite2D" parent="." unique_id=457792775]
+material = SubResource("ShaderMaterial_x8a4r")
+position = Vector2(480, 309)
+scale = Vector2(1.1564815, 1.1564815)
+texture = ExtResource("2_q0xg8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LogoINK" unique_id=954450437]
+libraries/ = SubResource("AnimationLibrary_hpmgr")
+autoplay = &"Show"
+
+[node name="Label" type="Label" parent="." unique_id=1096739563]
+modulate = Color(1, 1, 1, 0)
+offset_left = 385.0
+offset_top = 478.0
+offset_right = 582.0
+offset_bottom = 495.0
+theme_override_fonts/font = ExtResource("3_yogrx")
+theme_override_font_sizes/font_size = 16
+text = "PRESS ANY BUTTON"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1755334680]
+
+[node name="Sizzle" type="ColorRect" parent="CanvasLayer" unique_id=2097951202]
+material = SubResource("ShaderMaterial_xagyt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true

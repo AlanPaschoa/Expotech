@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://cxswxssejdy8x"]
+
+[ext_resource type="Script" uid="uid://cw58xqpf8sdr" path="res://scripts/enemy_car.gd" id="1_ucrvg"]
+[ext_resource type="Shader" uid="uid://cqpbkltn22y5f" path="res://shaders/level1_bg2.gdshader" id="2_p2mmf"]
+[ext_resource type="Texture2D" uid="uid://ema6xhk365am" path="res://sprites/Main Characters/Car Player/Cars.png" id="2_ucrvg"]
+[ext_resource type="Texture2D" uid="uid://c68e7udr8mcew" path="res://sprites/Other/Smoke_Effects.png" id="4_5b3a3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5b3a3"]
+shader = ExtResource("2_p2mmf")
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2mmf"]
+atlas = ExtResource("2_ucrvg")
+region = Rect2(936, 384, 234, 384)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5b3a3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2mmf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucrvg"]
+size = Vector2(52, 106)
+
+[sub_resource type="Gradient" id="Gradient_p2mmf"]
+offsets = PackedFloat32Array(0, 0.43975905, 0.5903614)
+colors = PackedColorArray(1, 1, 1, 1, 0.15487596, 0.154876, 0.1548759, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5b3a3"]
+gradient = SubResource("Gradient_p2mmf")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8wht"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(0, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22ac7"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(64, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvsjb"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(128, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4i7c"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(192, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80lu4"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(256, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5ksm"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(320, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7fpp"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(384, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sacaw"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(448, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crgxr"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(512, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdt0"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(576, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwwgy"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(640, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pvhj"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(704, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tofye"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(768, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8q02"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(832, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojh6b"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(896, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cxun"]
+atlas = ExtResource("4_5b3a3")
+region = Rect2(960, 1024, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5urwy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8wht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22ac7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvsjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4i7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80lu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5ksm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7fpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sacaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crgxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvdt0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwwgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pvhj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tofye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8q02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojh6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cxun")
+}],
+"loop": false,
+"name": &"Explosion",
+"speed": 10.0
+}]
+
+[node name="EnemyCar2" type="Area2D" unique_id=1296216887 groups=["Enemy"]]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_ucrvg")
+speed = 600
+hp = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1511706504]
+material = SubResource("ShaderMaterial_5b3a3")
+position = Vector2(5.000001, -7)
+scale = Vector2(0.34401712, 0.34401712)
+sprite_frames = SubResource("SpriteFrames_5b3a3")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=196704002]
+shape = SubResource("RectangleShape2D_ucrvg")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=772960216]
+position = Vector2(0, -65)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1501275616]
+position = Vector2(1.6666666, 43.333332)
+energy = 1.33
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_5b3a3")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="." unique_id=255573365]
+visible = false
+position = Vector2(0, -67.14288)
+scale = Vector2(3.9810002, 3.9810002)
+sprite_frames = SubResource("SpriteFrames_5urwy")
+animation = &"Explosion"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
